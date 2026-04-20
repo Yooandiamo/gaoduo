@@ -2,6 +2,23 @@
 
 本项目用于沉淀一个轻量 AI 内容工具的产品研发文档。用户粘贴一段素材，选择目标平台，系统生成适合不同平台发布的结构化草稿，并支持一键复制。
 
+## 当前状态
+
+- 生产地址：[https://gaoduo.vercel.app](https://gaoduo.vercel.app)
+- 自定义域名：[https://gaoduo.midemao.top](https://gaoduo.midemao.top)
+- GitHub 仓库：[https://github.com/Yooandiamo/gaoduo](https://github.com/Yooandiamo/gaoduo)
+- Vercel 项目：`gaoduo`
+- 当前模型：DeepSeek OpenAI-compatible 接口，`AI_MODEL=deepseek-chat`
+- 当前生成架构：前端为每个选中平台各发起一次独立流式请求，后端 Serverless Function 每次只处理一个平台。
+- 本地开发服务：`dev-server.mjs`，仅用于本地静态文件和 API 调试。
+- 线上部署结构：`public/` 静态资源 + `api/generate/stream.js` Vercel Function。
+
+给新线程接手时，优先阅读：
+
+1. 本 README 的当前状态和部署部分。
+2. [Prompt架构与生成接口设计](docs/04_technical/Prompt架构与生成接口设计.md) 的接口和生成架构。
+3. [研发踩坑与策略调整复盘](docs/99_internal/研发踩坑与策略调整复盘.md) 顶部的最新状态。
+
 ## 产品定位
 
 多平台草稿生成 Demo 面向需要快速改写内容素材的用户，帮助他们把产品想法、案例摘要、文章片段或创作笔记，转化为小红书、公众号、视频号、抖音和 B站等不同平台的初稿。
@@ -92,10 +109,18 @@ http://localhost:3000
 public/                  静态页面和前端脚本
 api/generate/stream.js   Vercel Serverless Function
 src/                     Prompt、平台和模型调用逻辑
-vercel.json              函数执行时间配置
+vercel.json              静态资源、API 路由和函数执行时间配置
 ```
 
-部署建议：
+当前已经完成部署链路：
+
+- GitHub `main` 分支已推送。
+- Vercel 已连接 GitHub 仓库。
+- push 到 GitHub 后会触发 Vercel 自动部署。
+- Production alias 为 `https://gaoduo.vercel.app`。
+- 自定义域名 `https://gaoduo.midemao.top` 已绑定；如本机无法访问但其他设备可访问，通常是本机 DNS/代理/缓存问题，不要先改 Vercel 或 DNS。
+
+首次部署或重建项目时：
 
 1. 上传代码到 GitHub。
 2. 在 Vercel 导入 GitHub 仓库。
@@ -116,6 +141,31 @@ AI_RESPONSE_FORMAT=json_object
 ```
 
 多平台生成时，前端会为每个平台各发起一次独立流式请求。这样每个 Serverless Function 只处理一个平台，避免五个平台串行生成时超过函数执行时间限制。
+
+## 后续修改流程
+
+```bash
+cd /Users/byh/Desktop/Typefully复刻
+npm test
+git add .
+git commit -m "说明本次修改"
+git push
+```
+
+`git push` 到 `main` 后，Vercel 会自动重新部署。
+
+如需手动部署：
+
+```bash
+npx vercel deploy --prod --scope yolandas-projects-3b5e25ff
+```
+
+安全注意：
+
+- `.env` 已被 `.gitignore` 忽略，不要提交。
+- API Key 只放在本地 `.env` 和 Vercel Environment Variables。
+- 如果 key 在聊天、截图或公开渠道出现过，立即在供应商控制台吊销并重新生成。
+- GitHub token 只用于一次性 push，使用后应立即 revoke。
 
 ## 验证
 
