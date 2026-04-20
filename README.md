@@ -1,6 +1,6 @@
 # 多平台草稿生成 Demo
 
-本项目用于沉淀一个轻量 AI 内容工具的产品研发文档。用户粘贴一段素材，选择目标平台，系统生成适合不同平台发布的结构化草稿，并支持一键复制。
+本项目是一个轻量 AI 内容工具 Demo。用户粘贴一段素材，选择目标平台，系统生成适合不同平台发布的结构化草稿，并支持一键复制。
 
 ## 当前状态
 
@@ -13,11 +13,7 @@
 - 本地开发服务：`dev-server.mjs`，仅用于本地静态文件和 API 调试。
 - 线上部署结构：`public/` 静态资源 + `api/generate/stream.js` Vercel Function。
 
-给新线程接手时，优先阅读：
-
-1. 本 README 的当前状态和部署部分。
-2. [Prompt架构与生成接口设计](docs/04_technical/Prompt架构与生成接口设计.md) 的接口和生成架构。
-3. [研发踩坑与策略调整复盘](docs/99_internal/研发踩坑与策略调整复盘.md) 顶部的最新状态。
+给新线程接手时，只需要先阅读本 README 的当前状态、本地开发、Vercel 部署和验证部分。
 
 ## 产品定位
 
@@ -56,29 +52,17 @@
 
 这些功能不进入第一版，因为它们不服务“快速生成并复制草稿”的核心体验。
 
-## 文档结构
+## 项目结构
 
 ```text
-product-docs/
-├── README.md
-├── docs/
-│   ├── 01_strategy/
-│   │   └── 产品策略与版本边界.md
-│   ├── 02_prd/
-│   │   └── PRD_多平台草稿生成Demo.md
-│   ├── 03_feature_list/
-│   │   └── 功能清单_Demo优先级版.md
-│   └── 04_technical/
-│       └── Prompt架构与生成接口设计.md
-└── .obsidian/
+README.md
+public/                  静态页面和前端脚本
+api/generate/stream.js   Vercel Serverless Function
+src/                     Prompt、平台和模型调用逻辑
+test/                    Node test 测试
+dev-server.mjs           本地开发服务
+vercel.json              Vercel 路由和函数配置
 ```
-
-## 文档说明
-
-- [产品策略与版本边界](docs/01_strategy/产品策略与版本边界.md)：定义产品定位、目标用户、体验原则、版本范围和后续边界。
-- [PRD_多平台草稿生成Demo](docs/02_prd/PRD_多平台草稿生成Demo.md)：定义 Demo 的核心流程、页面结构、生成字段、交互和上线标准。
-- [功能清单_Demo优先级版](docs/03_feature_list/功能清单_Demo优先级版.md)：按 Demo 版本拆解必须做、可以做、暂缓做的功能。
-- [Prompt架构与生成接口设计](docs/04_technical/Prompt架构与生成接口设计.md)：定义多平台改写的 Prompt 分层、风格注入、输出 JSON 结构和接口设计。
 
 ## 本地开发
 
