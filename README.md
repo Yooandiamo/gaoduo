@@ -121,7 +121,7 @@ AI_RESPONSE_FORMAT=json_object
 
 ```bash
 npm test
-node --check server.mjs
+node --check dev-server.mjs
 node --check api/generate/stream.js
 node --check public/app.js
 ```
