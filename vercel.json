@@ -1,0 +1,7 @@
+{
+  "functions": {
+    "api/generate/stream.js": {
+      "maxDuration": 60
+    }
+  }
+}

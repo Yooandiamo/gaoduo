@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>多平台草稿生成 Demo</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="hero">
+        <h1>把一段素材，改写成五个平台的内容草稿</h1>
+        <p>
+          粘贴产品想法、案例摘要、文章片段或创作笔记，选择平台和内容风格，快速生成结构化初稿。
+        </p>
+      </section>
+
+      <section class="workspace">
+        <form id="generate-form" class="composer">
+          <div class="composer-card">
+            <div class="control-section">
+              <div class="section-heading">
+                <label class="field-label" for="content"><span>✒</span> 原始素材</label>
+                <span id="char-count">0 / 5000</span>
+              </div>
+              <textarea
+                id="content"
+                name="content"
+                maxlength="5000"
+                placeholder="建议粘贴 500-1500 字核心素材。过长素材也能提交，但生成会更慢，质量也更不稳定。"
+              ></textarea>
+              <p class="input-hint" id="input-hint">建议粘贴 500-1500 字核心素材，生成更快也更稳定。</p>
+
+              <div class="sample-row">
+                <span>示例：</span>
+                <button type="button" data-sample="ai_product">AI产品案例</button>
+                <button type="button" data-sample="startup">实体创业案例</button>
+                <button type="button" data-sample="note">生活避坑笔记</button>
+              </div>
+            </div>
+
+            <div class="control-section">
+              <div class="section-title">
+                <span><span class="section-icon">品</span> 目标平台</span>
+                <small>默认单平台更快，可多选</small>
+              </div>
+              <div class="platform-grid" id="platform-grid"></div>
+            </div>
+
+            <div class="control-section">
+              <div class="section-title">
+                <span><span class="section-icon">✦</span> 内容风格</span>
+                <button type="button" class="clear-style-button" id="clear-style">清空风格</button>
+              </div>
+              <div class="style-grid" id="style-grid"></div>
+              <label class="field-label sr-only" for="custom-style">自定义风格</label>
+              <input
+                id="custom-style"
+                name="customStyle"
+                maxlength="50"
+                placeholder="或者直接描述具体风格，比如：偏职场严谨考究..."
+              />
+            </div>
+
+            <div class="action-section">
+              <button class="generate-button" id="generate-button" type="submit">
+                <span>生成草稿</span>
+              </button>
+            </div>
+            <p class="error-message" id="error-message" role="alert"></p>
+          </div>
+        </form>
+
+        <div class="results-column">
+          <section class="results-area">
+            <div class="results-head">
+              <h2>生成结果</h2>
+              <p id="result-status">等待生成</p>
+            </div>
+
+            <div class="empty-state" id="empty-state">
+              <div class="empty-mark" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <strong>等待生成</strong>
+              <span>请在左侧填入素材并选择平台风格，点击生成后，将按平台为您呈现结构化草稿。</span>
+            </div>
+
+            <div class="result-grid" id="result-grid"></div>
+          </section>
+
+          <aside class="case-entry" id="case-entry">
+            <div>
+              <h3>想看更多 AI 产品怎么做？</h3>
+              <p>生成完草稿后，可以继续查看 AI 产品 / 创业案例库，了解更多 MVP 和产品拆解思路。</p>
+            </div>
+            <a href="/cases.html">查看案例库</a>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status"></div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
