@@ -3,13 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>多平台草稿生成 Demo</title>
+    <title>把一段素材，变成五个社交平台的内容草稿</title>
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
     <main class="page-shell">
       <section class="hero">
-        <h1>把一段素材，改写成五个平台的内容草稿</h1>
+        <h1>把一段素材，变成五个社交平台的内容草稿</h1>
         <p>
           粘贴产品想法、案例摘要、文章片段或创作笔记，选择平台和内容风格，快速生成结构化初稿。
         </p>
@@ -20,7 +20,7 @@
           <div class="composer-card">
             <div class="control-section">
               <div class="section-heading">
-                <label class="field-label" for="content"><span>✒</span> 原始素材</label>
+                <label class="field-label" for="content">原始素材</label>
                 <span id="char-count">0 / 5000</span>
               </div>
               <textarea
@@ -41,7 +41,7 @@
 
             <div class="control-section">
               <div class="section-title">
-                <span><span class="section-icon">品</span> 目标平台</span>
+                <span>目标平台</span>
                 <small>默认单平台更快，可多选</small>
               </div>
               <div class="platform-grid" id="platform-grid"></div>
@@ -49,7 +49,7 @@
 
             <div class="control-section">
               <div class="section-title">
-                <span><span class="section-icon">✦</span> 内容风格</span>
+                <span>内容风格</span>
                 <button type="button" class="clear-style-button" id="clear-style">清空风格</button>
               </div>
               <div class="style-grid" id="style-grid"></div>
@@ -78,6 +78,14 @@
               <p id="result-status">等待生成</p>
             </div>
 
+            <div class="result-case-link" id="result-case-link" hidden>
+              <div>
+                <strong id="result-case-title">想继续看相关 AI 产品 / 创业案例？</strong>
+                <p id="result-case-copy">生成完草稿后，可以直接去知识星球继续看完整案例、MVP 和产品拆解。</p>
+              </div>
+              <a href="https://t.zsxq.com/QL8uT" target="_blank" rel="noreferrer">去知识星球看完整拆解</a>
+            </div>
+
             <div class="empty-state" id="empty-state">
               <div class="empty-mark" aria-hidden="true">
                 <span></span><span></span><span></span><span></span>
@@ -92,9 +100,9 @@
           <aside class="case-entry" id="case-entry">
             <div>
               <h3>想看更多 AI 产品怎么做？</h3>
-              <p>生成完草稿后，可以继续查看 AI 产品 / 创业案例库，了解更多 MVP 和产品拆解思路。</p>
+              <p>生成完草稿后，可以继续去知识星球查看 AI 产品 / 创业案例，了解更多 MVP 和产品拆解思路。</p>
             </div>
-            <a href="/cases.html">查看案例库</a>
+            <a href="https://t.zsxq.com/QL8uT" target="_blank" rel="noreferrer">去知识星球查看</a>
           </aside>
         </div>
       </section>

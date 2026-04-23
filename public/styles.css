@@ -120,12 +120,12 @@ h1 {
 .field-label,
 .section-title > span {
   display: inline-flex;
-  gap: 8px;
+  gap: 0;
   align-items: center;
   color: var(--ink);
   font-size: 16px;
   font-weight: 800;
-  line-height: 1.25;
+  line-height: 1.3;
 }
 
 .section-heading #char-count,
@@ -138,14 +138,6 @@ h1 {
 
 .section-heading #char-count.is-warning {
   color: var(--accent-hover);
-}
-
-.section-icon {
-  display: inline-grid;
-  width: 16px;
-  height: 16px;
-  place-items: center;
-  font-size: 15px;
 }
 
 textarea,
@@ -421,6 +413,53 @@ input:focus {
   color: rgba(116, 109, 99, 0.72);
   font-size: 12px;
   font-weight: 700;
+}
+
+.result-case-link {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 20px;
+  padding: 16px 18px;
+  border: 1px solid rgba(201, 90, 56, 0.24);
+  border-radius: 8px;
+  background: rgba(201, 90, 56, 0.06);
+}
+
+.result-case-link strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.45;
+}
+
+.result-case-link p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.result-case-link a {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  color: #fffdf8;
+  background: var(--accent);
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+
+.result-case-link a:hover {
+  transform: translateY(-1px);
+  background: var(--accent-hover);
 }
 
 .empty-state {
@@ -954,6 +993,11 @@ input:focus {
     background: transparent;
     box-shadow: none;
     padding-inline: 0;
+  }
+
+  .result-case-link {
+    flex-direction: column;
+    align-items: flex-start;
   }
 
   .case-entry {
