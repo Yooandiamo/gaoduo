@@ -82,20 +82,12 @@ const EXAMPLE_TEXTS = {
 }
 
 const PLATFORM_NAMES = Object.fromEntries(PLATFORMS.map((platform) => [platform.key, platform.name]))
-const CASE_LIBRARY_URL = "https://t.zsxq.com/QL8uT"
-const CASE_REFERENCES = [
-  { label: "Kickresume", patterns: [/kickresume/i] },
-  { label: "Notion AI", patterns: [/notion ai/i, /\bnotion\b/i] },
-  { label: "Monica", patterns: [/\bmonica\b/i] },
-  { label: "DeepSeek", patterns: [/deepseek/i] },
-  { label: "Cursor", patterns: [/\bcursor\b/i] }
-]
+const TYPEFULLY_CASE_URL = "https://t.zsxq.com/figbC"
 
 const state = {
   platforms: new Set(["xiaohongshu"]),
   stylePreset: null,
-  loading: false,
-  activeCaseReference: null
+  loading: false
 }
 
 const els = {
@@ -266,28 +258,18 @@ function renderResults(results) {
   els.emptyState.hidden = Boolean(cards)
 }
 
-function detectCaseReference(content) {
-  const normalized = String(content || "").trim()
-  if (!normalized) return null
-
-  return CASE_REFERENCES.find((item) => item.patterns.some((pattern) => pattern.test(normalized))) || null
-}
-
-function updateResultCaseLink({ visible, reference = null }) {
+function updateResultCaseLink({ visible }) {
   if (!els.resultCaseLink) return
 
   els.resultCaseLink.hidden = !visible
   if (!visible) return
 
-  const title = reference
-    ? `想继续看 ${reference.label} 的完整产品拆解？`
-    : "想继续看相关 AI 产品 / 创业案例？"
-  const copy = reference
-    ? `${reference.label} 这个案例的完整拆解和更多同类案例，都放在知识星球里。`
-    : "生成完草稿后，可以直接去知识星球继续看完整案例、MVP 和产品拆解。"
-
-  els.resultCaseTitle.textContent = title
-  els.resultCaseCopy.textContent = copy
+  els.resultCaseTitle.textContent = "想继续看 Typefully 的完整产品拆解？"
+  els.resultCaseCopy.textContent = "Typefully 这个案例的完整拆解，已经放在知识星球里。"
+  const link = els.resultCaseLink.querySelector("a")
+  if (link) {
+    link.href = TYPEFULLY_CASE_URL
+  }
 }
 
 function renderPendingCard(platform, status = "排队中", preview = "") {
@@ -517,10 +499,9 @@ async function handleGenerate(event) {
     return
   }
 
-  state.activeCaseReference = detectCaseReference(content)
   setLoading(true)
   els.resultStatus.textContent = platforms.length > 1 ? `正在生成 ${platforms.length} 个平台草稿...` : "正在分析素材..."
-  updateResultCaseLink({ visible: true, reference: state.activeCaseReference })
+  updateResultCaseLink({ visible: true })
   renderStreamingShell(platforms)
 
   const streamState = {
